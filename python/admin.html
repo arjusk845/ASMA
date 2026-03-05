@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asma Sales - Admin Panel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        :root {
+            --primary-color: #8B6F47;
+            --secondary-color: #D4A574;
+            --dark-color: #2C2C2C;
+            --light-color: #F5F5F5;
+            --white: #FFFFFF;
+            --accent-color: #E8B4A8;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+
+        /* Login Page */
+        .login-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .login-box {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-box h1 {
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .login-box p {
+            text-align: center;
+            color: #999;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(139, 111, 71, 0.3);
+        }
+
+        /* Admin Dashboard */
+        .admin-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: var(--dark-color);
+            color: var(--white);
+            padding: 20px;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-admin {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .logo-icon-admin {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .menu-items {
+            list-style: none;
+        }
+
+        .menu-item {
+            margin-bottom: 15px;
+        }
+
+        .menu-item a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 15px;
+            color: #ccc;
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .menu-item a:hover,
+        .menu-item a.active {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .logout-btn {
+            padding: 6px 12px;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            white-space: nowrap;
+        }
+
+        .logout-btn:hover {
+            background: #c0392b;
+            transform: scale(1.05);
+        }
+
+        .main-content {
+            flex: 1;
+            padding: 30px;
+            overflow-y: auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+        }
+
+        /* Dashboard Section */
+        .dashboard-section {
+            display: none;
+        }
+
+        .dashboard-section.active {
+            display: block;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .stat-card.success {
+            border-left-color: var(--success);
+        }
+
+        .stat-card.warning {
+            border-left-color: var(--warning);
+        }
+
+        .stat-card.danger {
+            border-left-color: var(--danger);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .stat-card.success .stat-value {
+            color: var(--success);
+        }
+
+        .stat-card.warning .stat-value {
+            color: var(--warning);
+        }
+
+        .stat-card.danger .stat-value {
+            color: var(--danger);
+        }
+
+        /* Table Styles */
+        .table-container {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            background: var(--light-color);
+        }
+
+        .table-header h2 {
+            color: var(--primary-color);
+            font-size: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-box input {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 200px;
+            font-size: 14px;
+        }
+
+        .search-box button,
+        .add-btn {
+            padding: 10px 20px;
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .search-box button:hover,
+        .add-btn:hover {
+            background: var(--secondary-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: var(--light-color);
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--dark-color);
+            border-bottom: 2px solid #ddd;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #fafafa;
+        }
+
+        /* Status Badge */
+        .badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .badge.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge.processing {
+            background: #cfe2ff;
+            color: #084298;
+        }
+
+        .badge.shipped {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge.delivered {
+            background: #d1e7dd;
+            color: #0f5132;
+        }
+
+        .badge.cancelled {
+            background: #f8d7da;
+            color: #842029;
+        }
+
+        /* Action Buttons */
+        .action-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-right: 5px;
+        }
+
+        .action-btn-view {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .action-btn-view:hover {
+            background: var(--secondary-color);
+        }
+
+        .action-btn-edit {
+            background: var(--warning);
+            color: var(--white);
+        }
+
+        .action-btn-edit:hover {
+            background: #e67e22;
+        }
+
+        .action-btn-delete {
+            background: var(--danger);
+            color: var(--white);
+        }
+
+        .action-btn-delete:hover {
+            background: #c0392b;
+        }
+
+        .clickable-id {
+            color: #007bff;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid var(--light-color);
+            padding-bottom: 15px;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .close-modal {
+            font-size: 28px;
+            font-weight: bold;
+            color: #999;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-color);
+        }
+
+        .order-details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 16px;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+
+        .items-list {
+            background: var(--light-color);
+            padding: 15px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .item-row:last-child {
+            border-bottom: none;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 18px;
+            padding-top: 10px;
+            border-top: 2px solid var(--primary-color);
+            margin-top: 10px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+
+        .modal-actions button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .modal-actions .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .modal-actions .btn-primary:hover {
+            background: var(--secondary-color);
+        }
+
+        .modal-actions .btn-secondary {
+            background: #ddd;
+            color: var(--dark-color);
+        }
+
+        .modal-actions .btn-secondary:hover {
+            background: #ccc;
+        }
+
+        .modal-actions .btn-warning {
+            background: #f39c12;
+            color: var(--white);
+        }
+
+        .modal-actions .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .filter-group select {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        /* Product Card */
+        .product-card {
+            background: var(--white);
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-info {
+            flex: 1;
+        }
+
+        .product-name {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .product-details {
+            font-size: 14px;
+            color: #999;
+            display: flex;
+            gap: 20px;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Theme Grid */
+        .theme-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .color-input-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--white);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .color-input-group label {
+            font-weight: 600;
+            color: var(--dark-color);
+            min-width: 150px;
+        }
+
+        .color-input-group input[type="color"] {
+            width: 60px;
+            height: 60px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .preview-box {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            background: var(--primary-color);
+            margin-left: auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+            }
+
+            .logout-btn {
+                position: static;
+                width: auto;
+                margin-top: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .order-details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box input {
+                width: 100%;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+            th, td {
+                padding: 10px;
+            }
+
+            .product-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .product-actions {
+                width: 100%;
+                margin-top: 15px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>🔐 Admin Login</h1>
+            <p>Asma Sales Admin Panel</p>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Username</label>
+                    <input type="text" id="adminUsername" placeholder="admin" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="login-btn">Login</button>
+            </form>
+            <p style="text-align: center; margin-top: 20px; color: #999; font-size: 12px;">
+                Demo: Username: <strong>admin</strong> | Password: <strong>admin123</strong>
+            </p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard -->
+    <div id="adminDashboard" class="admin-container" style="display: none;">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="logo-admin">
+                <div class="logo-icon-admin">A</div>
+                <span>ASMA SALES</span>
+            </div>
+            <ul class="menu-items">
+                <li class="menu-item">
+                    <a class="active" onclick="showSection('dashboard')">
+                        <span>📊</span>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('orders')">
+                        <span>📦</span>
+                        <span>Orders</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('pos')">
+                        <span>💳</span>
+                        <span>POS</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('customers')">
+                        <span>👥</span>
+                        <span>Customers</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('users')">
+                        <span>👤</span>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('hrms')">
+                        <span>👥</span>
+                        <span>HRMS</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('products')">
+                        <span>🛍️</span>
+                        <span>Products</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('settings')">
+                        <span>⚙️</span>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a onclick="showSection('backup')">
+                        <span>💾</span>
+                        <span>Data & Backup</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <a href="employee.html" target="_blank" style="text-decoration: none;">
+                        <span>👨‍💼</span>
+                        <span>Employee Portal</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1 id="sectionTitle">Dashboard</h1>
+                </div>
+                <div class="user-info">
+                    <span id="adminName">Admin User</span>
+                    <div class="user-avatar">A</div>
+                    <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="dashboard-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total Orders</div>
+                        <div class="stat-value" id="totalOrders">0</div>
+                    </div>
+                    <div class="stat-card success">
+                        <div class="stat-label">Delivered</div>
+                        <div class="stat-value" id="deliveredOrders">0</div>
+                    </div>
+                    <div class="stat-card warning">
+                        <div class="stat-label">Processing</div>
+                        <div class="stat-value" id="processingOrders">0</div>
+                    </div>
+                    <div class="stat-card danger">
+                        <div class="stat-label">Cancelled</div>
+                        <div class="stat-value" id="cancelledOrders">0</div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>Recent Orders</h2>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer Name</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentOrdersTable">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Orders Section -->
+            <div id="orders" class="dashboard-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>All Orders</h2>
+                        <div class="search-box">
+                            <input type="text" id="orderSearch" placeholder="Search by Order ID...">
+                            <button onclick="searchOrders()">Search</button>
+                        </div>
+                    </div>
+                    <div class="filter-group" style="padding: 20px; align-items: center;">
+                        <select id="statusFilter" onchange="filterOrdersByStatus()">
+                            <option value="">All Status</option>
+                            <option value="pending">Pending</option>
+                            <option value="processing">Processing</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <label style="margin-left:20px;">From: <input type="date" id="startDate"></label>
+                        <label style="margin-left:10px;">To: <input type="date" id="endDate"></label>
+                        <button style="margin-left:20px;" onclick="exportOrders()">📄 Export CSV</button>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Email</th>
+                                <th>Employee</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTable">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="ordersEmpty" class="empty-state" style="display: none;">
+                    <p>📭 No orders found</p>
+                </div>
+            </div>
+
+            <!-- Customers Section -->
+            <div id="customers" class="dashboard-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>All Customers</h2>
+                        <div class="search-box">
+                            <input type="text" id="customerSearch" placeholder="Search by name or email...">
+                            <button onclick="searchCustomers()">Search</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Orders</th>
+                                <th>Total Spent</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customersTable">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="customersEmpty" class="empty-state" style="display: none;">
+                    <p>👥 No customers found</p>
+                </div>
+            </div>
+
+            <!-- Users Section (Website Registered Users) -->
+            <div id="users" class="dashboard-section">
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>🔐 Registered Users</h2>
+                        <div class="search-box">
+                            <input type="text" id="userSearch" placeholder="Search by name or email...">
+                            <button onclick="searchUsers()">Search</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Address</th>
+                                <th>Registered Date</th>
+                                <th>Orders</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTable">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="usersEmpty" class="empty-state" style="display: none;">
+                    <p>📭 No registered users found</p>
+                </div>
+            </div>
+
+            <!-- HRMS Section -->
+            <div id="hrms" class="dashboard-section">
+                <div style="margin-bottom: 20px;">
+                    <button class="add-btn" onclick="openAddEmployeeModal()">+ Add Employee</button>
+                    <button class="add-btn" onclick="openQRCodeModal()" style="background: #27ae60; margin-left: 10px;">🔲 QR Code Generator</button>
+                    <button class="add-btn" onclick="window.open('employee.html', 'EmployeePortal')" style="background: #3498db; margin-left: 10px;">👨‍💼 View Employee Portal</button>
+                </div>
+                <div class="table-container">
+                    <div class="table-header">
+                        <h2>👥 Employees</h2>
+                        <div class="search-box">
+                            <input type="text" id="employeeSearch" placeholder="Search by name or ID...">
+                            <button onclick="searchEmployees()">Search</button>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Emp ID</th>
+                                <th>Name</th>
+                                <th>Email</th>
+                                <th>Phone</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="employeesTable">
+                        </tbody>
+                    </table>
+                </div>
+                <div id="employeesEmpty" class="empty-state" style="display: none;">
+                    <p>👥 No employees found</p>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div id="products" class="dashboard-section">
+                <div style="margin-bottom: 20px;">
+                    <button class="add-btn" onclick="openAddProductModal()">+ Add New Product</button>
+                </div>
+                <div id="productsContainer">
+                </div>
+            </div>
+
+            <!-- POS Section -->
+            <div id="pos" class="dashboard-section">
+                <div style="display:flex; gap:20px;">
+                    <div id="posProductsContainer" style="flex:1;"></div>
+                    <div id="posCartContainer" style="width:300px; background:#fff; padding:20px; border-radius:8px;">
+                        <h3>Cart</h3>
+                        <div id="posCartItems"></div>
+                        <p>Total: ₹<span id="posCartTotal">0</span></p>
+                        <button onclick="checkoutPOS()" class="btn">Checkout</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data & Backup Section -->
+            <div id="backup" class="dashboard-section">
+                <div style="margin-bottom: 30px;">
+                    <h2>💾 Data Backup & Export</h2>
+                    <p style="color: #666; margin-top: 10px;">Export all your data organized by category</p>
+                </div>
+
+                <div class="dashboard-grid" style="margin-bottom: 30px;">
+                    <div class="backup-card">
+                        <h3>📦 Orders</h3>
+                        <p>Export all order data</p>
+                        <button class="add-btn" onclick="downloadData('orders')">📥 Download</button>
+                    </div>
+                    <div class="backup-card">
+                        <h3>👥 Customers</h3>
+                        <p>Export all customer data</p>
+                        <button class="add-btn" onclick="downloadData('customers')">📥 Download</button>
+                    </div>
+                    <div class="backup-card">
+                        <h3>🛍️ Products</h3>
+                        <p>Export all products</p>
+                        <button class="add-btn" onclick="downloadData('products')">📥 Download</button>
+                    </div>
+                    <div class="backup-card">
+                        <h3>👤 Users</h3>
+                        <p>Export registered users</p>
+                        <button class="add-btn" onclick="downloadData('users')">📥 Download</button>
+                    </div>
+                    <div class="backup-card">
+                        <h3>👨‍💼 Employees</h3>
+                        <p>Export employee records</p>
+                        <button class="add-btn" onclick="downloadData('employees')">📥 Download</button>
+                    </div>
+                    <div class="backup-card">
+                        <h3>⚙️ Settings</h3>
+                        <p>Export website settings</p>
+                        <button class="add-btn" onclick="downloadData('settings')">📥 Download</button>
+                    </div>
+                </div>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <h2>⬇️ Full Backup</h2>
+                        <p style="color: #666; margin-top: 10px;">Download everything in one file</p>
+                    </div>
+                    <button class="add-btn" style="width: 100%; background: #27ae60; font-size: 16px; padding: 15px;" onclick="downloadFullBackup()">⬇️ Download Complete Backup</button>
+                </div>
+
+                <div class="table-container" style="margin-top: 30px;">
+                    <div class="table-header">
+                        <h2>📤 Restore from Backup</h2>
+                        <p style="color: #666; margin-top: 10px;">Upload a backup file to restore data</p>
+                    </div>
+                    <input type="file" id="backupFile" accept=".json" style="padding: 10px; margin: 10px 0; border: 1px solid #ddd; border-radius: 6px; width: 100%;">
+                    <button class="add-btn" style="width: 100%; background: #3498db; font-size: 16px; padding: 15px; margin-top: 10px;" onclick="restoreFromBackup()">📤 Restore Backup</button>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settings" class="dashboard-section">
+                <div class="table-container" style="padding: 30px;">
+                    <h2 style="margin-bottom: 30px; color: var(--primary-color); font-size: 20px;">Website Settings</h2>
+                    
+                    <!-- Theme Colors -->
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">🎨 Theme Colors</h3>
+                        <div class="color-input-group">
+                            <label for="primaryColor">Primary Color</label>
+                            <input type="color" id="primaryColor">
+                            <div class="preview-box" id="primaryPreview"></div>
+                        </div>
+                        <div class="color-input-group">
+                            <label for="secondaryColor">Secondary Color</label>
+                            <input type="color" id="secondaryColor">
+                            <div class="preview-box" id="secondaryPreview"></div>
+                        </div>
+                        <div class="color-input-group">
+                            <label for="darkColor">Dark Color</label>
+                            <input type="color" id="darkColor">
+                            <div class="preview-box" id="darkPreview"></div>
+                        </div>
+                        <div class="color-input-group">
+                            <label for="lightColor">Light Color</label>
+                            <input type="color" id="lightColor">
+                            <div class="preview-box" id="lightPreview"></div>
+                        </div>
+                    </div>
+
+                    <!-- Website Info -->
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">📝 Website Information</h3>
+                        <div class="form-group">
+                            <label for="brandName">Brand Name</label>
+                            <input type="text" id="brandName" placeholder="Asma Sales">
+                        </div>
+                        <div class="form-group">
+                            <label for="tagline">Tagline</label>
+                            <input type="text" id="tagline" placeholder="Elevate Your Style">
+                        </div>
+                        <div class="form-group">
+                            <label for="description">About</label>
+                            <textarea id="description" rows="4" placeholder="Write about your brand..."></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Bank Details -->
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">🏦 Bank Details</h3>
+                        <div class="form-group">
+                            <label for="bankName">Bank Name</label>
+                            <input type="text" id="bankName" placeholder="Asma Sales Finance Bank">
+                        </div>
+                        <div class="form-group">
+                            <label for="bankAccount">Account Number</label>
+                            <input type="text" id="bankAccount" placeholder="1234567890">
+                        </div>
+                        <div class="form-group">
+                            <label for="bankRouting">Routing/IFSC</label>
+                            <input type="text" id="bankRouting" placeholder="987654321">
+                        </div>
+                        <div class="form-group">
+                            <label for="bankSwift">SWIFT Code</label>
+                            <input type="text" id="bankSwift" placeholder="ASFBUSXXX">
+                        </div>
+                    </div>
+
+                    <!-- Background & Images -->
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">🖼️ Background & Images</h3>
+                        <div class="form-group">
+                            <label for="backgroundImage">Website Background Image</label>
+                            <input type="file" id="backgroundImage" accept="image/*">
+                            <small style="color: #999;">Recommended: JPG, PNG (max 2MB) - will be applied to website background</small>
+                        </div>
+                        <div id="bgPreview" style="margin-top: 15px; padding: 15px; background: #f5f5f5; border-radius: 6px; text-align: center; display: none;">
+                            <p style="margin-bottom: 10px; font-size: 12px; color: #666;">Background Preview:</p>
+                            <div id="bgPreviewBox" style="width: 100%; height: 150px; border-radius: 6px; background-size: cover; background-position: center; border: 2px solid var(--primary-color);"></div>
+                        </div>
+                        <button type="button" onclick="clearBackgroundImage()" style="margin-top: 10px; padding: 8px 20px; background: #ff6b6b; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 12px;">🗑️ Clear Background</button>
+                    </div>
+
+                    <!-- Admin Security -->
+                    <div style="margin-bottom: 40px;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 20px;">🔐 Admin Security</h3>
+                        <button type="button" onclick="openChangePasswordModal()" style="padding: 10px 20px; background: #e74c3c; color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">🔑 Change Password</button>
+                        <p style="margin-top: 10px; font-size: 12px; color: #999;">Current Admin: <strong>admin</strong></p>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div style="display: flex; gap: 10px; margin-top: 30px;">
+                        <button onclick="saveSettings()" style="padding: 12px 30px; background: var(--primary-color); color: white; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">💾 Save Settings</button>
+                        <button onclick="resetSettings()" style="padding: 12px 30px; background: #ddd; color: var(--dark-color); border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Reset to Default</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Order Details</h2>
+                <span class="close-modal" onclick="closeModal('orderModal')">&times;</span>
+            </div>
+            <div id="orderDetailsContent"></div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('orderModal')">Close</button>
+                <button class="btn-primary" onclick="markAsDelivered()">Mark as Delivered</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Details Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Customer Details</h2>
+                <span class="close-modal" onclick="closeModal('customerModal')">&times;</span>
+            </div>
+            <div id="customerDetailsContent"></div>
+            <div class="modal-actions">
+                <button class="btn-secondary" onclick="closeModal('customerModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Edit Modal -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="productModalTitle">Add Product</h2>
+                <span class="close-modal" onclick="closeModal('productModal')">&times;</span>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productCategory">Category</label>
+                        <select id="productCategory" required>
+                            <option value="women">Women</option>
+                            <option value="men">Men</option>
+                            <option value="accessories">Accessories</option>
+                            <option value="shoes">Shoes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Price (₹)</label>
+                        <input type="number" id="productPrice" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productStockQty">Stock Quantity</label>
+                        <input type="number" id="productStockQty" min="0" value="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStockUnit">Unit (e.g. pcs, kg)</label>
+                        <input type="text" id="productStockUnit" placeholder="pcs" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" rows="3" required></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="productEmoji">Product Emoji (Fallback)</label>
+                        <input type="text" id="productEmoji" placeholder="👗">
+                    </div>
+                    <div class="form-group">
+                        <label for="productImage">Product Image 🖼️</label>
+                        <input type="file" id="productImage" accept="image/*">
+                        <small style="color: #999;">Recommended: JPG, PNG (max 500KB)</small>
+                    </div>
+                </div>
+                <div id="imagePreview" style="margin: 10px 0; padding: 10px; background: #f5f5f5; border-radius: 6px; text-align: center; display: none;">
+                    <img id="previewImg" style="max-width: 150px; max-height: 150px; border-radius: 4px;" />
+                    <video id="previewVideo" style="max-width: 150px; max-height: 150px; border-radius: 4px;" controls></video>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('productModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Modal -->
+    <div id="employeeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="employeeModalTitle">Add Employee</h2>
+                <span class="close-modal" onclick="closeModal('employeeModal')">&times;</span>
+            </div>
+            <form id="employeeForm" onsubmit="saveEmployee(event)">
+                <input type="hidden" id="employeeId">
+                <div class="form-group">
+                    <label for="employeeName">Name</label>
+                    <input type="text" id="employeeName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="employeeEmail">Email</label>
+                        <input type="email" id="employeeEmail">
+                    </div>
+                    <div class="form-group">
+                        <label for="employeePhone">Phone</label>
+                        <input type="text" id="employeePhone">
+                    </div>
+                </div>
+                <div id="attendanceSection" style="display: none;">
+                    <div class="form-group">
+                        <label for="employeeAttendance">Attendance Dates (one per line, e.g., 3/5/2026)</label>
+                        <textarea id="employeeAttendance" rows="4" placeholder="Enter dates manually if needed"></textarea>
+                        <button type="button" onclick="markAttendanceInModal()" style="margin-top: 5px;">Mark Attendance</button>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('employeeModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Employee Details Modal -->
+    <div id="employeeDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Employee Details</h2>
+                <span class="close-modal" onclick="closeModal('employeeDetailsModal')">&times;</span>
+            </div>
+            <div id="employeeDetailsContent"></div>
+            <div id="qrCodeContainer" style="text-align: center; margin: 20px 0;"></div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="openEditFromDetails()">Edit Employee</button>
+                <button class="btn-secondary" onclick="closeModal('employeeDetailsModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code Generator Modal -->
+    <div id="qrCodeModal" class="modal">
+        <div class="modal-content" style="width: 90%; max-width: 700px;">
+            <div class="modal-header">
+                <h2>QR Code Generator</h2>
+                <span class="close-modal" onclick="closeModal('qrCodeModal')">&times;</span>
+            </div>
+            <div style="padding: 20px;">
+                <div class="search-box" style="margin-bottom: 20px;">
+                    <input type="text" id="qrEmployeeSearch" placeholder="Search employee...">
+                    <button onclick="searchQREmployees()">Search</button>
+                </div>
+                <div id="qrEmployeeList" style="max-height: 300px; overflow-y: auto; border: 1px solid #ddd; border-radius: 8px; padding: 10px;"></div>
+                <div id="qrCodeDisplay" style="display: none; text-align: center; margin-top: 30px; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                    <h3 id="qrEmpName" style="margin-bottom: 15px;"></h3>
+                    <div id="qrCanvas" style="display: inline-block;"></div>
+                    <div style="margin-top: 15px;">
+                        <p id="qrEmpIdText" style="font-size: 14px; color: #666;"></p>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" id="printQrBtn" onclick="printQRCode()" style="display: none;">🖨️ Print QR Code</button>
+                <button class="btn-secondary" onclick="closeModal('qrCodeModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Change Password Modal -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Admin Password</h2>
+                <span class="close-modal" onclick="closeModal('passwordModal')">&times;</span>
+            </div>
+            <form onsubmit="saveNewPassword(event)" style="padding: 20px;">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" required minlength="6">
+                    <small style="color: #999;">Minimum 6 characters</small>
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm New Password</label>
+                    <input type="password" id="confirmPassword" required minlength="6">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn-secondary" onclick="closeModal('passwordModal')">Cancel</button>
+                    <button type="submit" class="btn-primary">Change Password</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <script>
+        // Store all orders, customers, products and users globally
+        let allOrders = [];
+        let allCustomers = [];
+        let allProducts = [];
+        let allUsers = [];
+        let allEmployees = [];
+        let nextEmpId = 1;
+        let currentOrderId = null;
+        let currentEditingProductId = null;
+        let currentEditingEmployeeId = null;
+        let currentViewingEmployeeId = null;
+        let currentProductImage = null;
+        let currentBackgroundImage = null;
+        const ADMIN_USERNAME = 'admin';
+        const ADMIN_PASSWORD = 'admin123';
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+
+            // Get admin credentials from storage or use defaults
+            let adminCreds = JSON.parse(localStorage.getItem('adminCredentials') || '{}');
+            const adminUsername = adminCreds.username || 'admin';
+            const adminPassword = adminCreds.password || 'admin123';
+
+            if (username === adminUsername && password === adminPassword) {
+                localStorage.setItem('adminLoggedIn', 'true');
+                document.getElementById('loginPage').style.display = 'none';
+                document.getElementById('adminDashboard').style.display = 'flex';
+                loadDashboardData();
+                loadSettings();
+                loadProducts();
+                loadUsers();
+            } else {
+                alert('Invalid username or password');
+            }
+        });
+
+        // Logout
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('adminLoggedIn');
+                document.getElementById('loginPage').style.display = 'flex';
+                document.getElementById('adminDashboard').style.display = 'none';
+                document.getElementById('loginForm').reset();
+            }
+        }
+
+
+        // Load Dashboard Data
+        function loadDashboardData() {
+            allOrders = [];
+            
+            for (let i = 0; i < localStorage.length; i++) {
+                const key = localStorage.key(i);
+                if (key.startsWith('order_')) {
+                    const order = JSON.parse(localStorage.getItem(key));
+                    order.status = order.status || 'processing';
+                    allOrders.push(order);
+                }
+            }
+
+            allCustomers = [];
+            allOrders.forEach(order => {
+                const existingCustomer = allCustomers.find(c => c.email === order.customerInfo.email);
+                if (!existingCustomer) {
+                    allCustomers.push({
+                        firstName: order.customerInfo.firstName,
+                        lastName: order.customerInfo.lastName,
+                        email: order.customerInfo.email,
+                        phone: order.customerInfo.phone,
+                        city: order.customerInfo.city,
+                        address: order.customerInfo.address,
+                        orders: [order.orderId],
+                        totalSpent: order.totalAmount
+                    });
+                } else {
+                    existingCustomer.orders.push(order.orderId);
+                    existingCustomer.totalSpent += order.totalAmount;
+                }
+            });
+
+            // load employee data for HRMS
+            loadEmployees();
+
+            updateDashboardStats();
+            displayRecentOrders();
+        }
+
+        // Update Dashboard Stats
+        function updateDashboardStats() {
+            const total = allOrders.length;
+            const delivered = allOrders.filter(o => o.status === 'delivered').length;
+            const processing = allOrders.filter(o => o.status === 'processing').length;
+            const cancelled = allOrders.filter(o => o.status === 'cancelled').length;
+
+            document.getElementById('totalOrders').textContent = total;
+            document.getElementById('deliveredOrders').textContent = delivered;
+            document.getElementById('processingOrders').textContent = processing;
+            document.getElementById('cancelledOrders').textContent = cancelled;
+        }
+
+        // Display Recent Orders
+        function displayRecentOrders() {
+            const tbody = document.getElementById('recentOrdersTable');
+            tbody.innerHTML = '';
+
+            const recent = allOrders.slice().reverse().slice(0, 5);
+            
+            if (recent.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 30px; color: #999;">No orders yet</td></tr>';
+                return;
+            }
+
+            recent.forEach(order => {
+                const row = document.createElement('tr');
+                const statusBadge = getStatusBadge(order.status || 'processing');
+                row.innerHTML = `
+                    <td><strong>${order.orderId}</strong></td>
+                    <td>${order.customerInfo.firstName} ${order.customerInfo.lastName}</td>
+                    <td>₹${order.totalAmount}</td>
+                    <td>${statusBadge}</td>
+                    <td>${order.orderDate}</td>
+                    <td><button class="action-btn action-btn-view" onclick="viewOrderDetails('${order.orderId}')">View</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Display All Orders
+        function displayAllOrders(orders = allOrders) {
+            const tbody = document.getElementById('ordersTable');
+            const empty = document.getElementById('ordersEmpty');
+            tbody.innerHTML = '';
+
+            if (orders.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+
+            orders.forEach(order => {
+                const row = document.createElement('tr');
+                const statusBadge = getStatusBadge(order.status || 'processing');
+                row.innerHTML = `
+                    <td><strong>${order.orderId}</strong></td>
+                    <td>${order.customerInfo.firstName} ${order.customerInfo.lastName}</td>
+                    <td>${order.employee || '-'}</td>
+                    <td>${order.customerInfo.email}</td>
+                    <td>₹${order.totalAmount}</td>
+                    <td>${statusBadge}</td>
+                    <td>${order.orderDate}</td>
+                    <td><button class="action-btn action-btn-view" onclick="viewOrderDetails('${order.orderId}')">View</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // Display All Customers
+        function displayAllCustomers(customers = allCustomers) {
+            const tbody = document.getElementById('customersTable');
+            const empty = document.getElementById('customersEmpty');
+            tbody.innerHTML = '';
+
+            if (customers.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+
+            empty.style.display = 'none';
+
+            customers.forEach(customer => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${customer.firstName} ${customer.lastName}</strong></td>
+                    <td>${customer.email}</td>
+                    <td>${customer.phone}</td>
+                    <td>${customer.orders.length}</td>
+                    <td>₹${customer.totalSpent}</td>
+                    <td><button class="action-btn action-btn-view" onclick="viewCustomerDetails('${customer.email}')">View</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        // HRMS - Employee management
+        function displayAllEmployees(employees = allEmployees) {
+            const tbody = document.getElementById('employeesTable');
+            const empty = document.getElementById('employeesEmpty');
+            tbody.innerHTML = '';
+
+            if (employees.length === 0) {
+                tbody.innerHTML = '';
+                empty.style.display = 'block';
+                return;
+            }
+            empty.style.display = 'none';
+
+            employees.forEach(emp => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><span class="clickable-id" onclick="viewEmployeeDetails('${emp.id}')">${emp.id}</span></td>
+                    <td>${emp.name}</td>
+                    <td>${emp.email || ''}</td>
+                    <td>${emp.phone || ''}</td>
+                    <td><button class="action-btn action-btn-edit" onclick="openEditEmployeeModal('${emp.id}')">✏️ Edit</button></td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function searchEmployees() {
+            const term = document.getElementById('employeeSearch').value.toLowerCase();
+            const filtered = allEmployees.filter(emp => emp.name.toLowerCase().includes(term) || emp.id.toLowerCase().includes(term));
+            displayAllEmployees(filtered);
+        }
+
+        function openAddEmployeeModal() {
+            currentEditingEmployeeId = null;
+            document.getElementById('employeeModalTitle').textContent = 'Add New Employee';
+            document.getElementById('employeeForm').reset();
+            document.getElementById('employeeId').value = '';
+            document.getElementById('attendanceSection').style.display = 'none';
+            document.getElementById('employeeModal').classList.add('active');
+        }
+
+        function openEditEmployeeModal(empId) {
+            const emp = allEmployees.find(e => e.id === empId);
+            if (!emp) return;
+            currentEditingEmployeeId = empId;
+            document.getElementById('employeeModalTitle').textContent = 'Edit Employee';
+            document.getElementById('employeeId').value = emp.id;
+            document.getElementById('employeeName').value = emp.name;
+            document.getElementById('employeeEmail').value = emp.email || '';
+            document.getElementById('employeePhone').value = emp.phone || '';
+            document.getElementById('attendanceSection').style.display = 'block';
+            document.getElementById('employeeAttendance').value = (emp.attendance || []).join('\n');
+            document.getElementById('employeeModal').classList.add('active');
+        }
+
+        function saveEmployee(e) {
+            e.preventDefault();
+            let id = document.getElementById('employeeId').value;
+            const name = document.getElementById('employeeName').value.trim();
+            const email = document.getElementById('employeeEmail').value.trim();
+            const phone = document.getElementById('employeePhone').value.trim();
+            const attendanceText = document.getElementById('employeeAttendance').value.trim();
+            const attendance = attendanceText ? attendanceText.split('\n').map(d => d.trim()).filter(d => d) : [];
+            if (!name) { alert('Name is required'); return; }
+            if (id) {
+                const emp = allEmployees.find(e => e.id === id);
+                if (emp) {
+                    emp.name = name;
+                    emp.email = email;
+                    emp.phone = phone;
+                    emp.attendance = attendance;
+                }
+            } else {
+                id = nextEmpId.toString();
+                nextEmpId++;
+                allEmployees.push({ id, name, email, phone, attendance });
+            }
+            localStorage.setItem('allEmployees', JSON.stringify(allEmployees));
+            displayAllEmployees();
+            closeModal('employeeModal');
+        }
+
+        function viewEmployeeDetails(empId) {
+            const emp = allEmployees.find(e => e.id === empId);
+            if (!emp) return;
+            currentViewingEmployeeId = empId;
+            const content = document.getElementById('employeeDetailsContent');
+            const attendance = emp.attendance || [];
+            const attendanceList = attendance.length > 0 ? attendance.join(', ') : 'No attendance records';
+            content.innerHTML = `
+                <div class="order-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Employee ID</div>
+                        <div class="detail-value">${emp.id}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Name</div>
+                        <div class="detail-value">${emp.name}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${emp.email || '-'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">${emp.phone || '-'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Total Attendance</div>
+                        <div class="detail-value">${attendance.length} days</div>
+                    </div>
+                </div>
+                <div class="items-list">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">Attendance Dates</h3>
+                    <p>${attendanceList}</p>
+                </div>
+            `;
+            document.getElementById('employeeDetailsModal').classList.add('active');
+            
+            // Generate QR code
+            const qrContainer = document.getElementById('qrCodeContainer');
+            qrContainer.innerHTML = '';
+            new QRCode(qrContainer, {
+                text: emp.id,
+                width: 200,
+                height: 200
+            });
+        }
+
+        function openEditFromDetails() {
+            closeModal('employeeDetailsModal');
+            openEditEmployeeModal(currentViewingEmployeeId);
+        }
+
+        function markAttendanceInModal() {
+            const date = prompt('Enter date (MM/DD/YYYY) or leave blank for today:', new Date().toLocaleDateString());
+            if (date === null) return; // cancelled
+            const selectedDate = date.trim() || new Date().toLocaleDateString();
+            const textarea = document.getElementById('employeeAttendance');
+            const lines = textarea.value.split('\n').map(l => l.trim());
+            if (!lines.includes(selectedDate)) {
+                lines.push(selectedDate);
+                textarea.value = lines.join('\n');
+            } else {
+                alert('Attendance already marked for this date.');
+            }
+        }
+
+        // QR Code Generator Functions
+        function openQRCodeModal() {
+            document.getElementById('qrCodeModal').classList.add('active');
+            displayQREmployeeList();
+        }
+
+        function displayQREmployeeList() {
+            const container = document.getElementById('qrEmployeeList');
+            container.innerHTML = '';
+            
+            if (allEmployees.length === 0) {
+                container.innerHTML = '<p>No employees found</p>';
+                return;
+            }
+
+            allEmployees.forEach(emp => {
+                const item = document.createElement('div');
+                item.onclick = () => generateQRCode(emp.id);
+                item.style.cssText = `
+                    padding: 12px;
+                    margin: 5px 0;
+                    background: #f5f5f5;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    transition: background 0.3s;
+                `;
+                item.onmouseover = () => item.style.background = '#e8e8e8';
+                item.onmouseout = () => item.style.background = '#f5f5f5';
+                item.innerHTML = `<strong>${emp.name}</strong> (ID: ${emp.id})`;
+                container.appendChild(item);
+            });
+        }
+
+        function searchQREmployees() {
+            const term = document.getElementById('qrEmployeeSearch').value.toLowerCase();
+            const container = document.getElementById('qrEmployeeList');
+            container.innerHTML = '';
+            
+            const filtered = allEmployees.filter(emp => 
+                emp.name.toLowerCase().includes(term) || 
+                emp.id.toLowerCase().includes(term)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p>No employees found</p>';
+                return;
+            }
+
+            filtered.forEach(emp => {
+                const item = document.createElement('div');
+                item.onclick = () => generateQRCode(emp.id);
+                item.style.cssText = `
+                    padding: 12px;
+                    margin: 5px 0;
+                    background: #f5f5f5;
+                    border-radius: 6px;
+                    cursor: pointer;
+                    transition: background 0.3s;
+                `;
+                item.onmouseover = () => item.style.background = '#e8e8e8';
+                item.onmouseout = () => item.style.background = '#f5f5f5';
+                item.innerHTML = `<strong>${emp.name}</strong> (ID: ${emp.id})`;
+                container.appendChild(item);
+            });
+        }
+
+        function generateQRCode(empId) {
+            const emp = allEmployees.find(e => e.id === empId);
+            if (!emp) return;
+
+            const qrDisplay = document.getElementById('qrCodeDisplay');
+            const qrCanvas = document.getElementById('qrCanvas');
+            qrCanvas.innerHTML = '';
+            
+            new QRCode(qrCanvas, {
+                text: emp.id,
+                width: 300,
+                height: 300
+            });
+
+            document.getElementById('qrEmpName').textContent = emp.name;
+            document.getElementById('qrEmpIdText').textContent = 'Employee ID: ' + emp.id;
+            document.getElementById('printQrBtn').style.display = 'inline-block';
+            qrDisplay.style.display = 'block';
+        }
+
+        function printQRCode() {
+            const printWindow = window.open('', '', 'width=500,height=600');
+            const empName = document.getElementById('qrEmpName').textContent;
+            const empId = document.getElementById('qrEmpIdText').textContent;
+            const qrImage = document.getElementById('qrCanvas').innerHTML;
+            
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>QR Code - ${empName}</title>
+                    <style>
+                        body { text-align: center; font-family: Arial, sans-serif; padding: 20px; }
+                        h2 { margin: 20px 0; }
+                        p { color: #666; }
+                        img { max-width: 100%; margin: 20px 0; }
+                    </style>
+                </head>
+                <body>
+                    <h2>${empName}</h2>
+                    <p>${empId}</p>
+                    ${qrImage}
+                    <p style="margin-top: 30px; font-size: 12px; color: #999;">Scan this QR code to mark attendance</p>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            setTimeout(() => printWindow.print(), 250);
+        }
+
+        // View Order Details
+        function viewOrderDetails(orderId) {
+            const order = allOrders.find(o => o.orderId === orderId);
+            if (!order) return;
+
+            currentOrderId = orderId;
+            const content = document.getElementById('orderDetailsContent');
+            
+            let itemsHTML = '';
+            order.items.forEach(item => {
+                itemsHTML += `
+                    <div class="item-row">
+                        <span>${item.name} x${item.quantity}</span>
+                        <span>₹${(item.price * item.quantity).toFixed(0)}</span>
+                    </div>
+                `;
+            });
+
+            content.innerHTML = `
+                <div class="order-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Order ID</div>
+                        <div class="detail-value">${order.orderId}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Order Date</div>
+                        <div class="detail-value">${order.orderDate}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Customer Name</div>
+                        <div class="detail-value">${order.customerInfo.firstName} ${order.customerInfo.lastName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${order.customerInfo.email}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">${order.customerInfo.phone}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Status</div>
+                        <div class="detail-value">${getStatusBadge(order.status || 'processing')}</div>
+                    </div>
+                </div>
+
+                <div class="order-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">${order.customerInfo.address}, ${order.customerInfo.city}, ${order.customerInfo.state} ${order.customerInfo.zipcode}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Shipping Method</div>
+                        <div class="detail-value">${order.shipping.toUpperCase()} (₹${order.shippingCost})</div>
+                    </div>
+                </div>
+
+                <div class="items-list">
+                    <h3 style="margin-bottom: 15px; color: var(--primary-color);">Items Ordered</h3>
+                    ${itemsHTML}
+                    <div class="total-row">
+                        <span>Total</span>
+                        <span>₹${order.totalAmount}</span>
+                    </div>
+                </div>
+
+                <div class="order-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">Payment Method</div>
+                        <div class="detail-value">${order.paymentMethod.toUpperCase()}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Employee</div>
+                        <div class="detail-value">${order.employee || '-'}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Delivery Date</div>
+                        <div class="detail-value">${order.deliveryDate}</div>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        // View Customer Details
+        function viewCustomerDetails(email) {
+            const customer = allCustomers.find(c => c.email === email);
+            if (!customer) return;
+
+            const customerOrders = allOrders.filter(o => o.customerInfo.email === email);
+            const totalOrderAmount = customerOrders.reduce((sum, o) => sum + o.totalAmount, 0);
+
+            let ordersHTML = customerOrders.map(o => `
+                <div style="padding: 10px; background: #f9f9f9; margin: 5px 0; border-radius: 4px;">
+                    <strong>${o.orderId}</strong> - ₹${o.totalAmount} (${o.status || 'processing'})
+                </div>
+            `).join('');
+
+            const content = document.getElementById('customerDetailsContent');
+            content.innerHTML = `
+                <div class="order-details-grid">
+                    <div class="detail-item">
+                        <div class="detail-label">First Name</div>
+                        <div class="detail-value">${customer.firstName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Last Name</div>
+                        <div class="detail-value">${customer.lastName}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Email</div>
+                        <div class="detail-value">${customer.email}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Phone</div>
+                        <div class="detail-value">${customer.phone}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">City</div>
+                        <div class="detail-value">${customer.city}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Address</div>
+                        <div class="detail-value">${customer.address}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #eee;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Order History</h3>
+                    <div class="detail-item">
+                        <div class="detail-label">Total Orders</div>
+                        <div class="detail-value">${customer.orders.length}</div>
+                    </div>
+                    <div class="detail-item">
+                        <div class="detail-label">Total Spent</div>
+                        <div class="detail-value">₹${totalOrderAmount}</div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 20px;">
+                    <h3 style="color: var(--primary-color); margin-bottom: 15px;">Recent Orders</h3>
+                    ${ordersHTML || '<p style="color: #999;">No orders</p>'}
+                </div>
+            `;
+
+            document.getElementById('customerModal').classList.add('active');
+        }
+
+        // Mark Order as Delivered
+        function markAsDelivered() {
+            if (!currentOrderId) return;
+
+            const order = allOrders.find(o => o.orderId === currentOrderId);
+            if (order) {
+                order.status = 'delivered';
+                alert('Order marked as delivered successfully!');
+                closeModal('orderModal');
+                displayAllOrders();
+                updateDashboardStats();
+                displayRecentOrders();
+            }
+        }
+
+        // Search Orders
+        function searchOrders() {
+            const searchTerm = document.getElementById('orderSearch').value.toLowerCase();
+            const filtered = allOrders.filter(o => o.orderId.toLowerCase().includes(searchTerm));
+            displayAllOrders(filtered);
+        }
+
+        // Filter Orders by Status
+        function filterOrdersByStatus() {
+            const status = document.getElementById('statusFilter').value;
+            const filtered = status ? allOrders.filter(o => (o.status || 'processing') === status) : allOrders;
+            displayAllOrders(filtered);
+        }
+
+        // Export selected orders to CSV
+        function exportOrders() {
+            let filtered = allOrders.slice();
+            const startVal = document.getElementById('startDate').value;
+            const endVal = document.getElementById('endDate').value;
+            if (startVal) {
+                const s = new Date(startVal);
+                filtered = filtered.filter(o => new Date(o.orderDate) >= s);
+            }
+            if (endVal) {
+                const e = new Date(endVal);
+                filtered = filtered.filter(o => new Date(o.orderDate) <= e);
+            }
+            if (filtered.length === 0) {
+                alert('No orders found for selected date range.');
+                return;
+            }
+            const headers = ['Order ID','Employee','Customer','Email','Phone','Amount','Status','Date'];
+            let csv = headers.join(',') + '\n';
+            filtered.forEach(o => {
+                const c = o.customerInfo || {};
+                const row = [
+                    o.orderId,
+                    o.employee || '',
+                    `${c.firstName || ''} ${c.lastName || ''}`.trim(),
+                    c.email || '',
+                    c.phone || '',
+                    o.totalAmount,
+                    o.status || '',
+                    o.orderDate || ''
+                ];
+                csv += row.map(v => `"${v}"`).join(',') + '\n';
+            });
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `orders_${startVal||'all'}_${endVal||'all'}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Search Customers
+        function searchCustomers() {
+            const searchTerm = document.getElementById('customerSearch').value.toLowerCase();
+            const filtered = allCustomers.filter(c => 
+                c.firstName.toLowerCase().includes(searchTerm) ||
+                c.lastName.toLowerCase().includes(searchTerm) ||
+                c.email.toLowerCase().includes(searchTerm)
+            );
+            displayAllCustomers(filtered);
+        }
+
+        // Load Users (Website Registered Users)
+        function loadUsers() {
+            const stored = localStorage.getItem('adminUsers');
+            if (stored) {
+                allUsers = JSON.parse(stored);
+                displayUsers(allUsers);
+            } else {
+                allUsers = [];
+                displayUsers([]);
+            }
+        }
+
+        // Display Users
+        function displayUsers(usersToShow = allUsers) {
+            const usersTable = document.getElementById('usersTable');
+            const usersEmpty = document.getElementById('usersEmpty');
+            
+            usersTable.innerHTML = '';
+
+            if (usersToShow.length === 0) {
+                usersEmpty.style.display = 'block';
+                return;
+            }
+
+            usersEmpty.style.display = 'none';
+
+            usersToShow.forEach(user => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${user.name}</td>
+                    <td>${user.email}</td>
+                    <td>${user.phone}</td>
+                    <td style="max-width: 150px; word-break: break-word;">${user.address}</td>
+                    <td>${user.registeredDate}</td>
+                    <td>${user.orders ? user.orders.length : 0}</td>
+                    <td>
+                        <button class="action-btn" onclick="viewUserDetails(${user.id})">👁️ View</button>
+                        <button class="action-btn action-btn-delete" onclick="deleteUser(${user.id})">🗑️ Delete</button>
+                    </td>
+                `;
+                usersTable.appendChild(row);
+            });
+        }
+
+        // Search Users
+        function searchUsers() {
+            const searchTerm = document.getElementById('userSearch').value.toLowerCase();
+            const filtered = allUsers.filter(u => 
+                u.name.toLowerCase().includes(searchTerm) ||
+                u.email.toLowerCase().includes(searchTerm) ||
+                u.phone.toLowerCase().includes(searchTerm)
+            );
+            displayUsers(filtered);
+        }
+
+        // View User Details
+        function viewUserDetails(userId) {
+            const user = allUsers.find(u => u.id === userId);
+            if (!user) return;
+
+            alert(`
+User Details:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Name: ${user.name}
+Email: ${user.email}
+Phone: ${user.phone}
+Address: ${user.address}
+Registered: ${user.registeredDate}
+Total Orders: ${user.orders ? user.orders.length : 0}
+Password: ${user.password}
+            `);
+        }
+
+        // Delete User
+        function deleteUser(userId) {
+            if (confirm('Are you sure you want to delete this user?')) {
+                allUsers = allUsers.filter(u => u.id !== userId);
+                localStorage.setItem('adminUsers', JSON.stringify(allUsers));
+                displayUsers();
+                alert('✅ User deleted successfully!');
+        
+                // Trigger user list update across tabs
+                window.dispatchEvent(new Event('usersChanged'));
+            }
+        }
+
+        // Load Products
+        function loadProducts() {
+            const stored = localStorage.getItem('adminProducts');
+            if (stored) {
+                allProducts = JSON.parse(stored);
+            } else {
+                // Default products
+                allProducts = [
+                    { id: 1, emoji: '👗', name: 'Premium Dress', category: 'women', price: 7450, description: 'Elegant premium dress for special occasions' },
+                    { id: 2, emoji: '👔', name: 'Business Suit', category: 'men', price: 10750, description: 'Professional business suit' },
+                    { id: 3, emoji: '👜', name: 'Leather Bag', category: 'accessories', price: 2900, description: 'Premium leather bag' },
+                    { id: 4, emoji: '👟', name: 'Sport Shoes', category: 'shoes', price: 9950, description: 'Comfortable sport shoes' },
+                ];
+                saveProductsToStorage();
+            }
+            displayProducts();
+        }
+
+        // Display Products
+        function displayProducts() {
+            const container = document.getElementById('productsContainer');
+            container.innerHTML = '';
+
+            if (allProducts.length === 0) {
+                container.innerHTML = '<div class="empty-state"><p>📦 No products. Add your first product!</p></div>';
+                return;
+            }
+
+            allProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <div class="product-info">
+                        <div style="font-size: 24px; margin-right: 15px; float: left;">${product.emoji}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-details">
+                            <span>Category: ${product.category}</span>
+                            <span>Price: ₹${product.price}</span>
+                            <span>Stock: ${product.stockQty || 0} ${product.stockUnit || ''}</span>
+                            <span>${product.description}</span>
+                        </div>
+                    </div>
+                    <div class="product-actions">
+                        <button class="action-btn action-btn-edit" onclick="openEditProductModal(${product.id})">✏️ Edit</button>
+                        <button class="action-btn action-btn-delete" onclick="deleteProduct(${product.id})">🗑️ Delete</button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // POS support
+        let cartPOS = [];
+        function displayPOSProducts() {
+            const container = document.getElementById('posProductsContainer');
+            container.innerHTML = '';
+            if (allProducts.length === 0) {
+                container.innerHTML = '<p>No products available</p>';
+                return;
+            }
+            allProducts.forEach(product => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.style.cursor = 'pointer';
+                card.innerHTML = `<div class="product-info">
+                        <div style="font-size:24px;margin-right:15px;float:left;">${product.emoji}</div>
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-details">
+                            <span>₹${product.price}</span>
+                        </div>
+                    </div>`;
+                card.addEventListener('click', () => addToCartPOS(product.id));
+                container.appendChild(card);
+            });
+        }
+
+        function addToCartPOS(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+            const existing = cartPOS.find(i => i.id === productId);
+            if (existing) existing.quantity++;
+            else cartPOS.push({ ...product, quantity: 1 });
+            updatePOSCart();
+        }
+
+        function updatePOSCart() {
+            const list = document.getElementById('posCartItems');
+            const totalEl = document.getElementById('posCartTotal');
+            list.innerHTML = '';
+            let total = 0;
+            cartPOS.forEach(item => {
+                total += item.price * item.quantity;
+                const div = document.createElement('div');
+                div.textContent = `${item.name} x${item.quantity} = ₹${item.price * item.quantity}`;
+                list.appendChild(div);
+            });
+            totalEl.textContent = total;
+        }
+
+        function checkoutPOS() {
+            if (cartPOS.length === 0) { alert('Cart is empty'); return; }
+            const employee = prompt('Enter employee name');
+            if (!employee) return;
+            const orderData = {
+                orderId: 'POS-' + Date.now(),
+                employee,
+                items: cartPOS,
+                totalAmount: cartPOS.reduce((s,i)=>s+(i.price*i.quantity),0),
+                orderDate: new Date().toLocaleDateString(),
+                status:'processing'
+            };
+            const orderKey = 'order_' + Date.now();
+            localStorage.setItem(orderKey, JSON.stringify(orderData));
+            window.dispatchEvent(new Event('ordersChanged'));
+            cartPOS = [];
+            updatePOSCart();
+            alert('✅ POS order recorded');
+        }
+
+        // Open Add Product Modal
+        function openAddProductModal() {
+            currentEditingProductId = null;
+            document.getElementById('productModalTitle').textContent = 'Add New Product';
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            currentProductImage = null;
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Open Edit Product Modal
+        function openEditProductModal(productId) {
+            const product = allProducts.find(p => p.id === productId);
+            if (!product) return;
+
+            currentEditingProductId = productId;
+            document.getElementById('productModalTitle').textContent = 'Edit Product';
+            document.getElementById('productName').value = product.name;
+            document.getElementById('productCategory').value = product.category;
+            document.getElementById('productPrice').value = product.price;
+            document.getElementById('productStockQty').value = product.stockQty || 0;
+            document.getElementById('productStockUnit').value = product.stockUnit || '';
+            document.getElementById('productDescription').value = product.description;
+            document.getElementById('productEmoji').value = product.emoji;
+            
+            // Display existing product image if available
+            if (product.image) {
+                document.getElementById('previewImg').src = product.image;
+                document.getElementById('previewImg').style.display = 'block';
+                document.getElementById('previewVideo').style.display = 'none';
+                document.getElementById('imagePreview').style.display = 'block';
+                currentProductImage = product.image;
+            } else {
+                document.getElementById('imagePreview').style.display = 'none';
+                currentProductImage = null;
+            }
+            
+            document.getElementById('productModal').classList.add('active');
+        }
+
+        // Save Product
+        function saveProduct(event) {
+            event.preventDefault();
+
+            const product = {
+                id: currentEditingProductId || Date.now(),
+                name: document.getElementById('productName').value,
+                category: document.getElementById('productCategory').value,
+                price: parseInt(document.getElementById('productPrice').value),
+                stockQty: parseInt(document.getElementById('productStockQty').value) || 0,
+                stockUnit: document.getElementById('productStockUnit').value || ''
+            };
+            if (currentEditingProductId) {
+                const index = allProducts.findIndex(p => p.id === currentEditingProductId);
+                if (index !== -1) {
+                    allProducts[index] = product;
+                }
+            } else {
+                allProducts.push(product);
+            }
+
+            saveProductsToStorage();
+            displayProducts();
+            closeModal('productModal');
+            currentProductImage = null;
+            
+            // Trigger refresh on all open windows
+            window.dispatchEvent(new Event('productsChanged'));
+            
+            alert('✅ Product saved successfully! Changes will be visible on website instantly.');
+        }
+
+        // Delete Product
+        function deleteProduct(productId) {
+            if (confirm('Are you sure you want to delete this product?')) {
+                allProducts = allProducts.filter(p => p.id !== productId);
+                saveProductsToStorage();
+                displayProducts();
+                
+                // Trigger refresh on all open windows
+                window.dispatchEvent(new Event('productsChanged'));
+                
+                alert('🗑️ Product deleted successfully! Website will update instantly.');
+            }
+        }
+
+        // Save Products to Storage
+        function saveProductsToStorage() {
+            localStorage.setItem('adminProducts', JSON.stringify(allProducts));
+        }
+
+        // Load Settings
+        function loadSettings() {
+            const settings = localStorage.getItem('adminSettings');
+            if (settings) {
+                const parsed = JSON.parse(settings);
+                document.getElementById('primaryColor').value = parsed.primaryColor || '#8B6F47';
+                document.getElementById('secondaryColor').value = parsed.secondaryColor || '#D4A574';
+                document.getElementById('darkColor').value = parsed.darkColor || '#2C2C2C';
+                document.getElementById('lightColor').value = parsed.lightColor || '#F5F5F5';
+                document.getElementById('brandName').value = parsed.brandName || 'Asma Sales';
+                document.getElementById('tagline').value = parsed.tagline || 'Elevate Your Style';
+                document.getElementById('description').value = parsed.description || 'We are dedicated to providing premium fashion';
+                
+                // Load background image
+                if (parsed.backgroundImage) {
+                    currentBackgroundImage = parsed.backgroundImage;
+                    document.getElementById('bgPreviewBox').style.backgroundImage = `url('${parsed.backgroundImage}')`;
+                    document.getElementById('bgPreview').style.display = 'block';
+                }
+            } else {
+                document.getElementById('primaryColor').value = '#8B6F47';
+                document.getElementById('secondaryColor').value = '#D4A574';
+                document.getElementById('darkColor').value = '#2C2C2C';
+                document.getElementById('lightColor').value = '#F5F5F5';
+            }
+
+            updateColorPreviews();
+            setupColorListeners();
+        }
+
+        // Setup Color Listeners
+        function setupColorListeners() {
+            ['primaryColor', 'secondaryColor', 'darkColor', 'lightColor'].forEach(id => {
+                document.getElementById(id).addEventListener('change', updateColorPreviews);
+            });
+        }
+
+        // Update Color Previews
+        function updateColorPreviews() {
+            const primary = document.getElementById('primaryColor').value;
+            const secondary = document.getElementById('secondaryColor').value;
+            const dark = document.getElementById('darkColor').value;
+            const light = document.getElementById('lightColor').value;
+
+            document.getElementById('primaryPreview').style.background = primary;
+            document.getElementById('secondaryPreview').style.background = secondary;
+            document.getElementById('darkPreview').style.background = dark;
+            document.getElementById('lightPreview').style.background = light;
+        }
+
+        // Save Settings
+        function saveSettings() {
+            const settings = {
+                primaryColor: document.getElementById('primaryColor').value,
+                secondaryColor: document.getElementById('secondaryColor').value,
+                darkColor: document.getElementById('darkColor').value,
+                lightColor: document.getElementById('lightColor').value,
+                brandName: document.getElementById('brandName').value,
+                tagline: document.getElementById('tagline').value,
+                description: document.getElementById('description').value,
+                bankName: document.getElementById('bankName').value,
+                bankAccount: document.getElementById('bankAccount').value,
+                bankRouting: document.getElementById('bankRouting').value,
+                bankSwift: document.getElementById('bankSwift').value,
+                backgroundImage: currentBackgroundImage || null
+            };
+
+            localStorage.setItem('adminSettings', JSON.stringify(settings));
+            
+            // Trigger refresh on all open windows
+            window.dispatchEvent(new Event('settingsChanged'));
+            
+            alert('✅ Settings saved successfully! Changes will apply to the website instantly.');
+        }
+
+        // Reset Settings
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                localStorage.removeItem('adminSettings');
+                loadSettings();
+                alert('🔄 Settings reset to default!');
+            }
+        }
+
+        // Show Section
+        function showSection(section) {
+            document.querySelectorAll('.dashboard-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(section).classList.add('active');
+
+            document.querySelectorAll('.menu-item a').forEach(a => a.classList.remove('active'));
+            event.target.closest('a').classList.add('active');
+
+            const titleMap = {
+                'dashboard': 'Dashboard',
+                'orders': 'All Orders',
+                'pos': 'Point of Sale',
+                'customers': 'Customers',
+                'hrms': 'HR Management',
+                'products': 'Products Management',
+                'settings': 'Website Settings'
+            };
+
+            document.getElementById('sectionTitle').textContent = titleMap[section];
+
+            if (section === 'orders') {
+                displayAllOrders();
+            } else if (section === 'pos') {
+                displayPOSProducts();
+                updatePOSCart();
+            } else if (section === 'customers') {
+                displayAllCustomers();
+            } else if (section === 'hrms') {
+                displayAllEmployees();
+                document.getElementById('employeeSearch').value = '';
+            } else if (section === 'products') {
+                displayProducts();
+            }
+        }
+
+        // Load stored employees
+        function loadEmployees() {
+            allEmployees = JSON.parse(localStorage.getItem('allEmployees') || '[]');
+            nextEmpId = allEmployees.length > 0 ? Math.max(...allEmployees.map(e => parseInt(e.id) || 0)) + 1 : 1;
+        }
+
+        // Get Status Badge HTML
+        function getStatusBadge(status) {
+            const badges = {
+                'pending': '<span class="badge pending">Pending</span>',
+                'processing': '<span class="badge processing">Processing</span>',
+                'shipped': '<span class="badge shipped">Shipped</span>',
+                'delivered': '<span class="badge delivered">Delivered</span>',
+                'cancelled': '<span class="badge cancelled">Cancelled</span>'
+            };
+            return badges[status] || badges['processing'];
+        }
+
+        // Open Change Password Modal
+        function openChangePasswordModal() {
+            document.getElementById('passwordModal').classList.add('active');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        // Save New Password
+        function saveNewPassword(event) {
+            event.preventDefault();
+
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Get admin credentials from storage or use default
+            let adminCreds = JSON.parse(localStorage.getItem('adminCredentials') || '{}');
+            if (!adminCreds.password) {
+                adminCreds.password = 'admin123'; // Default password
+            }
+
+            // Verify current password
+            if (currentPassword !== adminCreds.password) {
+                alert('❌ Current password is incorrect!');
+                return;
+            }
+
+            // Validate new password
+            if (newPassword.length < 6) {
+                alert('⚠️ New password must be at least 6 characters long!');
+                return;
+            }
+
+            // Check if passwords match
+            if (newPassword !== confirmPassword) {
+                alert('⚠️ New passwords do not match!');
+                return;
+            }
+
+            // Save new password
+            adminCreds.password = newPassword;
+            localStorage.setItem('adminCredentials', JSON.stringify(adminCreds));
+
+            alert('✅ Password changed successfully! Please login again with your new password.');
+            closeModal('passwordModal');
+            logout();
+        }
+
+        // Close Modal
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // Handle Product Image Upload
+        document.addEventListener('DOMContentLoaded', function() {
+            const productImageInput = document.getElementById('productImage');
+            if (productImageInput) {
+                productImageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 500 * 1024) {
+                            alert('⚠️ Image too large! Maximum size is 500KB');
+                            e.target.value = '';
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            currentProductImage = event.target.result;
+                            document.getElementById('previewImg').src = event.target.result;
+                            document.getElementById('previewImg').style.display = 'block';
+                            document.getElementById('previewVideo').style.display = 'none';
+                            document.getElementById('imagePreview').style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Handle Background Image Upload
+            const bgImageInput = document.getElementById('backgroundImage');
+            if (bgImageInput) {
+                bgImageInput.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        if (file.size > 2 * 1024 * 1024) {
+                            alert('⚠️ Image too large! Maximum size is 2MB');
+                            e.target.value = '';
+                            return;
+                        }
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            currentBackgroundImage = event.target.result;
+                            document.getElementById('bgPreviewBox').style.backgroundImage = `url('${event.target.result}')`;
+                            document.getElementById('bgPreview').style.display = 'block';
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+        });
+
+        // Clear Background Image
+        function clearBackgroundImage() {
+            currentBackgroundImage = null;
+            document.getElementById('backgroundImage').value = '';
+            document.getElementById('bgPreview').style.display = 'none';
+        }
+
+        // Close modal on outside click
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Listen for user changes from website
+        window.addEventListener('usersChanged', function() {
+            loadUsers();
+        });
+
+        // Listen for storage changes (cross-tab sync)
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'adminUsers') {
+                loadUsers();
+            }
+        });
+
+        // Check if already logged in
+        if (localStorage.getItem('adminLoggedIn')) {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('adminDashboard').style.display = 'flex';
+            loadDashboardData();
+            loadSettings();
+            loadProducts();
+            loadUsers();
+        }
+    </script>
+    <!-- QR Code Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
